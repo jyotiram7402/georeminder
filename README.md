@@ -61,7 +61,9 @@ See [docs/BUILD_INSTRUCTIONS.md](docs/BUILD_INSTRUCTIONS.md) for a step-by-step 
 - [Android setup and permissions](docs/ANDROID_SETUP.md)
 - [Architecture overview](docs/ARCHITECTURE.md)
 - [Firestore schema](docs/FIRESTORE_SCHEMA.md)
+- [Environment configuration](docs/ENVIRONMENT.md)
 - [Build & release](docs/BUILD_INSTRUCTIONS.md)
+- [Troubleshooting (self-service fixes)](docs/TROUBLESHOOTING.md)
 
 ---
 
