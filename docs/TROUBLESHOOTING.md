@@ -11,7 +11,7 @@ A self-service reference for cloning, building, and running **GeoReminder** on y
 Do these once after cloning, in order:
 
 ```bash
-flutter --version          # confirm >= 3.22 (see "SDK version" below)
+flutter --version          # confirm >= 3.32 (see "SDK version" below)
 flutter pub get            # download dependencies
 flutterfire configure      # write real Firebase keys (see Firebase section)
 flutter run                # build + launch on a connected device/emulator
@@ -44,9 +44,9 @@ If `flutter run` works, you're done. If not, find your error below.
 
 ## 2. Flutter / Dart SDK version
 
-### "The current Dart SDK version is X. Because georeminder requires SDK >=3.4.0 ..."
+### "The current Dart SDK version is X. Because georeminder requires SDK >=3.5.0 ..."
 - **Cause:** Your Flutter is too old.
-- **Fix:** `flutter upgrade` (needs Flutter 3.22+ / Dart 3.4+). Verify with `flutter --version`.
+- **Fix:** `flutter upgrade` (needs Flutter 3.32+ / Dart 3.5+; built and tested against stable 3.44.4). Verify with `flutter --version`.
 
 ### "Flutter SDK not found" / `flutter` is not recognized
 - **Cause:** Flutter isn't on your PATH.
@@ -78,20 +78,20 @@ flutter doctor --android-licenses
 - **Cause:** `android/gradle/wrapper/gradle-wrapper.jar` and `gradlew` can't be stored as text, so they aren't in the repo.
 - **Fix (pick one):**
   - **Android Studio:** open the project; the first Gradle sync creates the wrapper automatically.
-  - **System Gradle:** `cd android && gradle wrapper --gradle-version 8.4`
-  - Do **NOT** run `flutter create .` to fix this — it overwrites the customized `AndroidManifest.xml`, `build.gradle`, and `MainActivity.kt`.
+  - **System Gradle:** `cd android && gradle wrapper --gradle-version 8.14`
+  - Do **NOT** run `flutter create .` to fix this — it overwrites the customized `AndroidManifest.xml`, `build.gradle.kts`, and `MainActivity.kt`.
 
 ---
 
 ## 5. Java / Gradle / Android Gradle Plugin
 
-### "Android Gradle plugin requires Java 17" / "Unsupported class file major version"
-- **Cause:** Wrong JDK. This project needs **JDK 17**.
-- **Fix:** Install JDK 17. In Android Studio: Settings → Build Tools → Gradle → set **Gradle JDK = 17**. From CLI, set `JAVA_HOME` to a JDK 17 path.
+### "Android Gradle plugin requires Java 17 (or higher)" / "Unsupported class file major version"
+- **Cause:** Wrong JDK. This project builds with **JDK 21**.
+- **Fix:** Install JDK 21. In Android Studio: Settings → Build Tools → Gradle → set **Gradle JDK = 21**. From CLI, set `JAVA_HOME` to a JDK 21 path.
 
-### "Minimum supported Gradle version is X"
-- **Cause:** Wrapper/Gradle version mismatch with the Android Gradle Plugin.
-- **Fix:** This repo pins Gradle **8.4** in `android/gradle/wrapper/gradle-wrapper.properties`. Regenerate the wrapper (Section 4) so it matches.
+### "Minimum supported Gradle version is X" / AGP–Gradle mismatch
+- **Cause:** Wrapper/Gradle version mismatch with the Android Gradle Plugin (8.11).
+- **Fix:** This repo pins Gradle **8.14** in `android/gradle/wrapper/gradle-wrapper.properties`. Regenerate the wrapper (Section 4) so it matches.
 
 ### Gradle build hangs or runs out of memory
 - **Fix:** `android/gradle.properties` already sets a 4 GB heap. Lower it if your machine has less RAM, or close other apps. Try `flutter clean` then rebuild.
@@ -106,11 +106,11 @@ flutter doctor --android-licenses
 
 ### Android build fails: "File google-services.json is missing"
 - **Cause:** The Google Services Gradle plugin needs `android/app/google-services.json`.
-- **Fix:** Download it from the Firebase console (Project settings → your Android app, package `com.southco.georeminder`) and place it at `android/app/google-services.json`. It's git-ignored, so it won't be in a fresh clone.
+- **Fix:** Download it from the Firebase console (Project settings → your Android app, package `com.jyotiram.georeminder`) and place it at `android/app/google-services.json`. It's git-ignored, so it won't be in a fresh clone.
 
-### "No matching client found for package name 'com.southco.georeminder'"
+### "No matching client found for package name 'com.jyotiram.georeminder'"
 - **Cause:** The `google-services.json` was generated for a different package.
-- **Fix:** In Firebase, register an Android app with **exactly** `com.southco.georeminder`, then re-download the JSON.
+- **Fix:** In Firebase, register an Android app with **exactly** `com.jyotiram.georeminder`, then re-download the JSON.
 
 ---
 

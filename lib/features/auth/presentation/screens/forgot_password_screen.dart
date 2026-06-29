@@ -67,7 +67,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     Text(
                       "Enter the email associated with your account and we'll send a reset link.",
                       style: context.text.bodyMedium?.copyWith(
-                        color: context.colors.onSurface.withOpacity(0.6),
+                        color: context.colors.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xl),

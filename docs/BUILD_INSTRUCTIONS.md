@@ -6,12 +6,17 @@ A complete checklist to take this repository from clone to a release build.
 
 | Tool             | Version                         |
 | ---------------- | ------------------------------- |
-| Flutter SDK      | latest stable (>= 3.22)         |
-| Dart             | bundled with Flutter (>= 3.4)   |
-| Android SDK      | API 34, build-tools 34          |
-| JDK              | 17                              |
+| Flutter SDK      | stable 3.44.4 (>= 3.32)         |
+| Dart             | bundled with Flutter (>= 3.5)   |
+| Android SDK      | API 36, build-tools 36          |
+| JDK              | 21                              |
+| Android Gradle Plugin | 8.11 (pinned in `settings.gradle.kts`) |
+| Kotlin           | 2.2 (pinned in `settings.gradle.kts`)   |
+| Gradle           | 8.14 (pinned in `gradle-wrapper.properties`) |
 | Firebase CLI     | latest (`npm i -g firebase-tools`) |
 | FlutterFire CLI  | `dart pub global activate flutterfire_cli` |
+
+> The Android build uses the modern **Kotlin DSL** Gradle files (`settings.gradle.kts`, `build.gradle.kts`, `app/build.gradle.kts`) — the current official Flutter template. JDK 21 is the build toolchain; the app compiles to Java 17 bytecode for broad library compatibility.
 
 Verify:
 
@@ -33,13 +38,13 @@ This repository is text-only by design (it was generated on a restricted machine
 1. **Gradle wrapper jar** — `android/gradle/wrapper/gradle-wrapper.jar` plus the `gradlew` / `gradlew.bat` scripts.
 2. **App launcher icon PNGs** — optional; the project already ships **XML adaptive icons** (`res/mipmap-anydpi*/ic_launcher.xml`) so no PNGs are required to build or install.
 
-The Gradle wrapper version is pinned in `android/gradle/wrapper/gradle-wrapper.properties` (Gradle 8.4). Generate the wrapper using whichever you have:
+The Gradle wrapper version is pinned in `android/gradle/wrapper/gradle-wrapper.properties` (Gradle 8.14). Generate the wrapper using whichever you have:
 
 - **Android Studio (recommended)** — Open the `android/` folder (or the project root); Android Studio reads the pinned properties and creates the wrapper on first Gradle sync. This does not touch any of the customized files in this repo.
-- **System Gradle** — `cd android && gradle wrapper --gradle-version 8.4`
+- **System Gradle** — `cd android && gradle wrapper --gradle-version 8.14`
 - **Flutter** — `flutter build apk` will drive the Android build once the wrapper exists.
 
-> Do **not** run `flutter create .` to fix this — it would overwrite the customized `AndroidManifest.xml`, `build.gradle`, and `MainActivity.kt` in this repo. Use one of the wrapper-only options above.
+> Do **not** run `flutter create .` to fix this — it would overwrite the customized `AndroidManifest.xml`, `build.gradle.kts`, and `MainActivity.kt` in this repo. Use one of the wrapper-only options above.
 
 `android/local.properties` (SDK + Flutter paths) is generated automatically by Flutter/Android Studio on first run and is git-ignored.
 
@@ -98,7 +103,7 @@ flutter build appbundle --release
 # output: build/app/outputs/bundle/release/app-release.aab
 ```
 
-> By default the release build is signed with the debug keystore (configured in `android/app/build.gradle`) so it builds out-of-the-box. For Play Store distribution, create an upload keystore and a `android/key.properties`, then point `signingConfigs.release` at it. **Never commit the keystore or `key.properties`** — both are git-ignored.
+> By default the release build is signed with the debug keystore (configured in `android/app/build.gradle.kts`) so it builds out-of-the-box. For Play Store distribution, create an upload keystore and a `android/key.properties`, then point a `release` signing config at it. **Never commit the keystore or `key.properties`** — both are git-ignored.
 
 ### Creating an upload keystore
 
@@ -116,7 +121,7 @@ keyAlias=upload
 storeFile=<absolute-path-to>/upload-keystore.jks
 ```
 
-Then in `android/app/build.gradle`, replace `signingConfig signingConfigs.debug` in the `release` block with a `signingConfigs.release` that reads `key.properties`.
+Then in `android/app/build.gradle.kts`, replace `signingConfig = signingConfigs.getByName("debug")` in the `release` block with a `release` signing config that reads `key.properties`.
 
 ## 7. Deploy to Google Play
 
@@ -149,4 +154,4 @@ git push -u origin main
 | Notifications silent on Android 13+       | Grant the notification permission (Settings screen toggle).         |
 | Geofence never fires in background        | Grant "Allow all the time" location + disable battery optimization. |
 | `MinSdkVersion` error                     | This app requires `minSdk 23`; lower values are unsupported.        |
-| Desugaring error in local notifications   | Confirm `coreLibraryDesugaringEnabled true` (already set).          |
+| Desugaring error in local notifications   | Confirm `isCoreLibraryDesugaringEnabled = true` (already set).       |

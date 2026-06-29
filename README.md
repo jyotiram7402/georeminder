@@ -35,6 +35,8 @@ Location-based reminders for the things you only remember when you arrive. Built
 
 ## Quick start
 
+> **Requirements:** Flutter stable **3.44.4** (>= 3.32), JDK **21**, Android SDK **36**, Android Studio Quail or newer. The Android build uses the Kotlin DSL Gradle template (AGP 8.11, Kotlin 2.2, Gradle 8.14).
+
 ```bash
 # 1. Install dependencies
 flutter pub get

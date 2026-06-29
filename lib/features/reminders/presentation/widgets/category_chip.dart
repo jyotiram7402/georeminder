@@ -34,7 +34,7 @@ class CategoryChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: padding,
         decoration: BoxDecoration(
-          color: selected ? color.withOpacity(0.14) : Colors.transparent,
+          color: selected ? color.withValues(alpha: 0.14) : Colors.transparent,
           borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
           border: Border.all(
             color: selected ? color : theme.dividerColor,

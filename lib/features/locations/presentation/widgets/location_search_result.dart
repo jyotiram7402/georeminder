@@ -34,7 +34,7 @@ class LocationResultTile extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: context.colors.primary.withOpacity(0.1),
+                  color: context.colors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                 ),
                 child: Icon(icon, color: context.colors.primary, size: 20),
@@ -64,7 +64,7 @@ class LocationResultTile extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right_rounded,
-                color: context.colors.onSurface.withOpacity(0.4),
+                color: context.colors.onSurface.withValues(alpha: 0.4),
               ),
             ],
           ),

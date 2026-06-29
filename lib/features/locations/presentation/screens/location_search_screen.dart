@@ -138,7 +138,7 @@ class _LocationSearchScreenState extends ConsumerState<LocationSearchScreen> {
                 AppStrings.recentLocations.toUpperCase(),
                 style: context.text.labelSmall?.copyWith(
                   letterSpacing: 1.2,
-                  color: context.colors.onSurface.withOpacity(0.6),
+                  color: context.colors.onSurface.withValues(alpha: 0.6),
                 ),
               ),
             );

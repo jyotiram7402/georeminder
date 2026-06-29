@@ -235,7 +235,7 @@ class _AllChip extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: selected
-              ? theme.colorScheme.primary.withOpacity(0.12)
+              ? theme.colorScheme.primary.withValues(alpha: 0.12)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
           border: Border.all(

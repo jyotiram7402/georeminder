@@ -49,7 +49,7 @@ class ProfileScreen extends ConsumerWidget {
                 Text(
                   user?.email ?? '',
                   style: context.text.bodyMedium?.copyWith(
-                    color: context.colors.onSurface.withOpacity(0.6),
+                    color: context.colors.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
               ],

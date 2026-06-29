@@ -38,7 +38,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: 'REPLACE_WITH_YOUR_SENDER_ID',
     projectId: 'REPLACE_WITH_YOUR_PROJECT_ID',
     storageBucket: 'REPLACE_WITH_YOUR_STORAGE_BUCKET',
-    iosBundleId: 'com.southco.georeminder',
+    iosBundleId: 'com.jyotiram.georeminder',
   );
 
   static const FirebaseOptions web = FirebaseOptions(

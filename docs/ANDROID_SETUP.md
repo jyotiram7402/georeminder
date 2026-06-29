@@ -4,22 +4,30 @@ This guide covers the Android-specific configuration: permissions, location, bac
 
 ## 1. Prerequisites
 
-- Flutter (latest stable, >= 3.22)
-- Android Studio with an Android SDK (API 34) and a device or emulator running **API 23+**
+- Flutter stable 3.44.4 (>= 3.32)
+- Android Studio (Quail or newer) with an Android SDK (API 36) and a device or emulator running **API 23+**
+- JDK 21
 - `google-services.json` in `android/app/` (see [FIREBASE_SETUP.md](FIREBASE_SETUP.md))
 
 ## 2. Gradle configuration (already wired in this repo)
 
-- `android/settings.gradle` declares the Android, Kotlin, and Google Services plugins.
-- `android/app/build.gradle`:
-  - `applicationId` / `namespace`: `com.southco.georeminder`
-  - `minSdk 23`, `targetSdk 34`, `compileSdk 34`
+The Android build uses the modern **Kotlin DSL** template:
+
+- `android/settings.gradle.kts` declares and pins plugin versions: Android Gradle Plugin **8.11**, Kotlin **2.2.0**, Google Services **4.4.2**.
+- `android/gradle/wrapper/gradle-wrapper.properties` pins **Gradle 8.14**.
+- `android/build.gradle.kts` — root project config (repositories, shared build dir).
+- `android/app/build.gradle.kts`:
+  - `applicationId` / `namespace`: `com.jyotiram.georeminder`
+  - `minSdk 23`, `targetSdk 36`, `compileSdk 36`
+  - `sourceCompatibility` / `targetCompatibility` = Java 17; Kotlin `jvmTarget` = 17
   - `multiDexEnabled true`
   - Core-library desugaring enabled (required by `flutter_local_notifications`)
-  - Firebase BoM dependencies
-- `android/app/proguard-rules.pro` keeps Firebase, Geolocator, local notifications, and Hive classes for release builds.
+  - Release signed with the debug key out of the box; R8 minification/shrinking is left **off** by default (commented, opt-in) so the release build is reproducible on any machine
+- `android/app/proguard-rules.pro` is ready (keeps for Firebase, Google Sign-In, Geolocator, permission_handler, local notifications, connectivity, Hive) for when you enable shrinking.
 
-If you change the package name, update it in **all** of: `build.gradle` (`applicationId` + `namespace`), `AndroidManifest.xml`, the Kotlin `MainActivity` package, and the Firebase console app registration.
+Firebase Android dependencies are managed by the FlutterFire plugins together with the Google Services Gradle plugin — no manual Firebase BoM block is needed.
+
+If you change the package name, update it in **all** of: `app/build.gradle.kts` (`applicationId` + `namespace`), `AndroidManifest.xml` (if it references the package), the Kotlin `MainActivity` package + folder path, and the Firebase console app registration.
 
 ## 3. Permissions
 
@@ -76,4 +84,4 @@ flutter run                 # debug on connected device
 flutter build apk --release # release APK
 ```
 
-If you see a Google Services error, confirm `google-services.json` is present and its `package_name` matches `com.southco.georeminder`.
+If you see a Google Services error, confirm `google-services.json` is present and its `package_name` matches `com.jyotiram.georeminder`.

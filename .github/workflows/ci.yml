@@ -1,0 +1,84 @@
+name: CI
+
+# Verifies the app compiles, passes tests, and builds a release APK on every push.
+# No local machine required — read results in the repo's "Actions" tab.
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  analyze-test:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Static analysis
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+  build-apk:
+    name: Build release APK
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # Firebase Android config. Provide a real one as a base64 repo secret named
+      # GOOGLE_SERVICES_JSON_BASE64 for a runtime-working APK. Otherwise a
+      # build-only placeholder is used so compilation can still be verified.
+      - name: Provide google-services.json
+        env:
+          GS: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -n "$GS" ]; then
+            echo "Using google-services.json from repository secret."
+            echo "$GS" | base64 -d > android/app/google-services.json
+          else
+            echo "::warning::No GOOGLE_SERVICES_JSON_BASE64 secret set. Using a build-only placeholder; the APK will compile but will not connect to Firebase at runtime."
+            cp ci/google-services.placeholder.json android/app/google-services.json
+          fi
+
+      # The repo ships text-only, so generate the Gradle wrapper here.
+      - name: Generate Gradle wrapper
+        working-directory: android
+        run: gradle wrapper --gradle-version 8.14
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: georeminder-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

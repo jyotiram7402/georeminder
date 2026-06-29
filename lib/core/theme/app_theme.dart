@@ -72,7 +72,6 @@ class AppTheme {
         : SystemUiOverlayStyle.light;
 
     return ThemeData(
-      useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
@@ -90,7 +89,7 @@ class AppTheme {
           statusBarColor: Colors.transparent,
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: card,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -169,10 +168,10 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: AppColors.primary.withOpacity(0.15),
+        indicatorColor: AppColors.primary.withValues(alpha: 0.15),
         labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(

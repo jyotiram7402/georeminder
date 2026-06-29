@@ -19,7 +19,6 @@
         android:label="GeoReminder"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="false"
         android:allowBackup="true">
 

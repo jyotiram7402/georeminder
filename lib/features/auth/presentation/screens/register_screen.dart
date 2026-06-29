@@ -77,7 +77,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     Text(
                       'Start remembering tasks by place.',
                       style: context.text.bodyMedium?.copyWith(
-                        color: context.colors.onSurface.withOpacity(0.6),
+                        color: context.colors.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xl),

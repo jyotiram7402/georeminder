@@ -28,7 +28,7 @@ class SplashScreen extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.3),
+                      color: AppColors.primary.withValues(alpha: 0.3),
                       blurRadius: 32,
                       offset: const Offset(0, 12),
                     ),
@@ -52,7 +52,7 @@ class SplashScreen extends ConsumerWidget {
               Text(
                 AppStrings.appTagline,
                 style: context.text.bodyMedium
-                    ?.copyWith(color: context.colors.onSurface.withOpacity(0.6)),
+                    ?.copyWith(color: context.colors.onSurface.withValues(alpha: 0.6)),
               ).animate().fadeIn(delay: 400.ms),
               const SizedBox(height: AppSpacing.xxl),
               const SizedBox(

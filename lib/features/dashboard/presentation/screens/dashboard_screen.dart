@@ -185,7 +185,7 @@ class DashboardScreen extends ConsumerWidget {
       child: Row(
         children: [
           Icon(Icons.inbox_outlined,
-              color: context.colors.onSurface.withOpacity(0.5)),
+              color: context.colors.onSurface.withValues(alpha: 0.5)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

@@ -26,7 +26,7 @@ cd android
 
 In **Project Settings -> General -> Your apps**, add an Android app with:
 
-- Package name: `com.southco.georeminder` (keep this consistent with `android/app/build.gradle`).
+- Package name: `com.jyotiram.georeminder` (keep this consistent with `android/app/build.gradle`).
 - SHA-1: your debug fingerprint from step 2.
 
 Download `google-services.json` and place it at `android/app/google-services.json`. Do **not** commit it to the repository — `.gitignore` already excludes it.

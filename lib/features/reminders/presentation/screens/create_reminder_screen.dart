@@ -283,7 +283,7 @@ class _LocationCard extends StatelessWidget {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: context.colors.primary.withOpacity(0.12),
+                    color: context.colors.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                   ),
                   child: Icon(Icons.place_outlined,
@@ -308,7 +308,7 @@ class _LocationCard extends StatelessWidget {
             Text(
               'No location selected yet.',
               style: context.text.bodyMedium?.copyWith(
-                color: context.colors.onSurface.withOpacity(0.6),
+                color: context.colors.onSurface.withValues(alpha: 0.6),
               ),
             ),
           const SizedBox(height: AppSpacing.md),

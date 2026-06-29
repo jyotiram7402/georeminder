@@ -41,7 +41,7 @@ class ReminderCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: category.color.withOpacity(0.14),
+                  color: category.color.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
                 ),
                 child: Icon(category.icon, color: category.color, size: 22),
@@ -61,7 +61,7 @@ class ReminderCard extends StatelessWidget {
                                   ? TextDecoration.lineThrough
                                   : null,
                               color: reminder.completed
-                                  ? context.colors.onSurface.withOpacity(0.45)
+                                  ? context.colors.onSurface.withValues(alpha: 0.45)
                                   : null,
                             ),
                             maxLines: 1,
@@ -74,7 +74,7 @@ class ReminderCard extends StatelessWidget {
                             child: Icon(
                               Icons.notifications_off_outlined,
                               size: 16,
-                              color: context.colors.onSurface.withOpacity(0.5),
+                              color: context.colors.onSurface.withValues(alpha: 0.5),
                             ),
                           ),
                       ],
@@ -85,7 +85,7 @@ class ReminderCard extends StatelessWidget {
                         Icon(
                           Icons.place_outlined,
                           size: 14,
-                          color: context.colors.onSurface.withOpacity(0.6),
+                          color: context.colors.onSurface.withValues(alpha: 0.6),
                         ),
                         const SizedBox(width: AppSpacing.xs),
                         Expanded(

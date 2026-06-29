@@ -1,4 +1,4 @@
-package com.southco.georeminder
+package com.jyotiram.georeminder
 
 import io.flutter.embedding.android.FlutterActivity
 

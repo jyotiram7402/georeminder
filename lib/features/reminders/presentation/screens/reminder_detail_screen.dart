@@ -75,7 +75,7 @@ class ReminderDetailScreen extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(AppSpacing.lg),
             decoration: BoxDecoration(
-              color: reminder.category.color.withOpacity(0.1),
+              color: reminder.category.color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
             ),
             child: Row(
@@ -146,7 +146,7 @@ class ReminderDetailScreen extends ConsumerWidget {
                       children: [
                         TileLayer(
                           urlTemplate: AppConstants.osmTileUrl,
-                          userAgentPackageName: 'com.southco.georeminder',
+                          userAgentPackageName: 'com.jyotiram.georeminder',
                         ),
                         CircleLayer(
                           circles: [
@@ -155,9 +155,9 @@ class ReminderDetailScreen extends ConsumerWidget {
                                 reminder.latitude,
                                 reminder.longitude,
                               ),
-                              color: context.colors.primary.withOpacity(0.15),
+                              color: context.colors.primary.withValues(alpha: 0.15),
                               borderColor:
-                                  context.colors.primary.withOpacity(0.6),
+                                  context.colors.primary.withValues(alpha: 0.6),
                               borderStrokeWidth: 1.5,
                               useRadiusInMeter: true,
                               radius: reminder.radiusMeters,
@@ -268,7 +268,7 @@ class _Section extends StatelessWidget {
           Text(
             title,
             style: context.text.labelLarge?.copyWith(
-              color: context.colors.onSurface.withOpacity(0.6),
+              color: context.colors.onSurface.withValues(alpha: 0.6),
             ),
           ),
           const SizedBox(height: AppSpacing.md),
